@@ -1,0 +1,39 @@
+# Раз в день берёт число подписчиков с публичной страницы канала
+# и записывает его в subs.json, откуда его читает сайт.
+name: Число подписчиков
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # каждый день в 06:17 UTC
+  workflow_dispatch: # кнопка «Run workflow» для запуска вручную
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: subs
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Узнать число и сохранить
+        run: |
+          set -euo pipefail
+          page=$(curl -sfL --retry 3 --max-time 30 https://t.me/vsyakoebykodimalvexex)
+          count=$(printf '%s' "$page" | grep -oP 'tgme_page_extra">\K[\d\s]+(?= subscriber)' | tr -cd '0-9')
+          [[ "$count" =~ ^[0-9]{1,9}$ ]] || { echo "Число подписчиков не найдено"; exit 1; }
+          printf '{"count":%s,"date":"%s"}\n' "$count" "$(date -u +%F)" > subs.json
+          cat subs.json
+          sha=$(gh api "repos/$REPO/contents/subs.json" --jq .sha 2>/dev/null) || sha=
+          args=(-f message="Подписчиков: $count" -f content="$(base64 -w0 subs.json)")
+          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
+          gh api -X PUT "repos/$REPO/contents/subs.json" "${args[@]}" --jq .commit.sha
+
+      # Запись от имени планировщика сама сайт не обновляет, поэтому просим об этом отдельно
+      - name: Обновить сайт
+        run: gh api -X POST "repos/$REPO/pages/builds" --jq .status
