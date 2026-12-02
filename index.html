@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ВСЯКОЕ: переозвучки, мемы и ремиксы</title>
+<meta name="description" content="Telegram-канал KODI и MALVEXEX: переозвучки, мемы, треки и ремиксы.">
+<meta property="og:title" content="ВСЯКОЕ: переозвучки, мемы и ремиксы">
+<meta property="og:description" content="Telegram-канал KODI и MALVEXEX.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://22kodi22.github.io/vsyakoe/">
+<meta property="og:image" content="https://22kodi22.github.io/vsyakoe/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c6ff00">
+<link rel="canonical" href="https://22kodi22.github.io/vsyakoe/">
+<link rel="icon" href="img/avatar.jpg">
+<link rel="apple-touch-icon" href="img/avatar.jpg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* VOICE афиша, громко и с юмором
+   IDEA аватарка канала ожила: волна стала инструментом, страница стала монтажным столом
+   PICTURE огромная волна с аватарки, на ней можно играть
+   COLOUR лайм с аватарки сплошным полем, чёрный, белый
+   TYPE Dela Gothic One + Golos Text
+   LAYOUT как на аватарке: волна сверху, название под ней */
+:root{color-scheme:dark;--lime:#c6ff00;--black:#0a0a0a;--white:#fff;--grey:#b9bdb0;--line:#34362f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font:17px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lime{background:var(--lime);color:var(--black)}
+.white{background:var(--white);color:var(--black)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;background:var(--black);color:var(--lime);font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;transition:transform .15s}
+.btn:hover{transform:scale(1.04)}
+.btn:active{transform:scale(.97)}
+
+/* первый экран */
+.hero{min-height:min(100svh,940px);display:flex;flex-direction:column;padding:0 max(5vw,16px) clamp(24px,4vw,48px)}
+.hero>*{width:100%;max-width:1240px;margin-inline:auto}
+nav{display:flex;align-items:center;gap:8px 28px;min-height:72px;font-weight:500}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav a:last-child{margin-left:auto;font-weight:700}
+.wave{position:relative;flex:1;min-height:220px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wave i{position:absolute;width:3.4%;left:calc(var(--i)*96.6%/18);top:calc((100 - var(--h))*.5%);bottom:calc((100 - var(--h))*.5%);background:var(--black);border-radius:99px;transform:scaleY(var(--s,1));transition:transform .18s ease-out}
+.wave i.on{background:var(--white);transition:none}
+.pads{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:20px clamp(20px,3vw,36px)}
+.pads p{flex:1 1 240px}
+.pads button{min-height:48px;padding:8px 22px;border:2px solid var(--black);border-radius:999px;background:transparent;color:var(--black);font:700 16px/1 "Golos Text",system-ui,sans-serif;cursor:pointer}
+.pads button:hover{background:rgb(0 0 0/.1)}
+.pads button[aria-pressed=true]{background:var(--black);color:var(--lime)}
+.name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end}
+h1{font-size:clamp(56px,11.5vw,150px);line-height:.95}
+.lead{font-size:clamp(17px,1.7vw,21px);line-height:1.4;max-width:34ch;margin-bottom:18px}
+
+/* переозвучки и мемы */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,4vw,44px)}
+.head p{max-width:52ch}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.clips.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.clips a{display:block;text-decoration:none}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#222}
+.shot img{width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1.02));transition:transform .3s}
+.clips a:hover img{transform:scale(calc(var(--z,1.02) + .07))}
+.shot span{position:absolute;right:10px;bottom:10px;padding:2px 10px;border-radius:99px;background:var(--lime);color:var(--black);font-weight:700;font-size:15px}
+.clips b{display:block;margin-top:12px;font-size:18px;line-height:1.3}
+.clips small{font-size:15px;color:var(--grey)}
+.white .clips small{color:#555}
+
+/* треки */
+.tracks{border-top:1px solid var(--line)}
+.tracks a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:8px 32px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tracks b{display:block;font-size:22px;line-height:1.25}
+.tracks small{font-size:15px;color:var(--grey)}
+.tracks em{font-style:normal;font-weight:700;color:var(--lime)}
+.mini{display:flex;align-items:center;gap:3px;height:52px}
+.mini i{flex:1;height:calc(var(--h)*1%);border-radius:9px;background:var(--lime)}
+.tracks a:hover .mini i{background:var(--white)}
+
+/* цель */
+.goal{display:flex;align-items:center;gap:.35%;height:clamp(130px,20vw,240px);margin-block:clamp(24px,4vw,44px) 14px}
+.goal i{flex:1;height:calc(var(--h)*1%);border-radius:9px;background:rgb(0 0 0/.17)}
+.goal i.got{background:var(--black)}
+.scale{display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:clamp(36px,5vw,64px)}
+.ways h3{font-size:22px;line-height:1.25;margin-bottom:6px}
+
+/* финал */
+.end{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px 36px;align-items:center}
+.end img{width:132px;border-radius:50%;border:1px solid var(--line)}
+.end .btn{background:var(--lime);color:var(--black)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(40px,6vw,72px);padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--grey)}
+
+@media(max-width:860px){
+  .clips,.clips.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .name{grid-template-columns:minmax(0,1fr)}
+  .lead{max-width:44ch}
+}
+@media(max-width:600px){
+  nav a:not(:first-child):not(:last-child){display:none}
+  .head,.ways{grid-template-columns:minmax(0,1fr)}
+  .pads p{flex-basis:100%}
+  .pads button{flex:1;padding-inline:8px}
+  .name .btn{width:100%}
+  h1{font-size:clamp(48px,16.4vw,96px)}
+  .clips,.clips.four{gap:22px 12px}
+  .clips b{font-size:16px}
+  .tracks a{grid-template-columns:minmax(0,1fr) auto}
+  .mini{grid-column:1/-1;grid-row:2;height:40px}
+  .end{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero lime">
+  <nav aria-label="Разделы">
+    <a href="#dubs">Переозвучки</a>
+    <a href="#tracks">Треки</a>
+    <a href="#memes">Мемы</a>
+    <a href="#goal">Цель</a>
+    <a href="https://t.me/vsyakoebykodimalvexex">Открыть Telegram</a>
+  </nav>
+  <div class="wave" id="wave" aria-hidden="true"></div>
+  <div class="pads" role="group" aria-label="Собери бит">
+    <p>Нажимай на волну: она играет. Или включи дорожки и собери свой бит.</p>
+    <button type="button" id="pad-beat" data-k="beat" aria-pressed="false">Бит</button>
+    <button type="button" id="pad-bass" data-k="bass" aria-pressed="false">Бас</button>
+    <button type="button" id="pad-tune" data-k="tune" aria-pressed="false">Мелодия</button>
+  </div>
+  <div class="name">
+    <h1>ВСЯКОЕ</h1>
+    <div>
+      <p class="lead">Переозвучки, мемы и ремиксы песен. Telegram-канал, который ведут KODI и MALVEXEX.</p>
+      <a class="btn" href="https://t.me/vsyakoebykodimalvexex">Подписаться</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="dubs"><div class="in">
+  <div class="head">
+    <h2>Знакомые сцены говорят по-новому</h2>
+    <p>Берём отрывок из фильма или мультика, выключаем звук и озвучиваем сами. Серьёзные лица остаются, серьёзность нет.</p>
+  </div>
+  <ul class="clips" id="dubs-list"></ul>
+</div></section>
+
+<section class="band" id="tracks" style="padding-top:0"><div class="in">
+  <div class="head">
+    <h2>Треки, ремиксы и демки</h2>
+    <p>Выкладываем и готовые песни, и первые наброски. Если демка зашла, напиши в комментариях, и мы доделаем полную версию.</p>
+  </div>
+  <div class="tracks" id="tracks-list"></div>
+</div></section>
+
+<section class="band white" id="memes"><div class="in">
+  <div class="head">
+    <h2>Мемы на пару секунд</h2>
+    <p>Короткие видео из игр и всё, что пришло в голову. Доту знать не обязательно.</p>
+  </div>
+  <ul class="clips four" id="memes-list"></ul>
+</div></section>
+
+<section class="band lime" id="goal"><div class="in">
+  <div class="head">
+    <h2>На 100 подписчиков озвучим целую серию</h2>
+    <p>Какого сериала, решите вы: ближе к сотне устроим голосование в канале. Каждая полоска здесь — один подписчик.</p>
+  </div>
+  <div class="goal" id="goal-bars" aria-hidden="true"></div>
+  <div class="scale"><span id="goal-now"></span><span>Цель: 100</span></div>
+  <ul class="ways">
+    <li><h3>Голосуй</h3><p>В опросах выбираем, чьи песни исполнить следующими.</p></li>
+    <li><h3>Предлагай</h3><p>Пиши в комментариях, какую сцену озвучить или какой трек переделать.</p></li>
+    <li><h3>Ставь реакции</h3><p>По ним мы понимаем, что зашло и что продолжать.</p></li>
+  </ul>
+</div></section>
+</main>
+
+<section class="band"><div class="in">
+  <div class="end">
+    <img src="img/avatar.jpg" width="132" height="132" alt="Аватарка канала «ВСЯКОЕ»">
+    <h2>Заходи, у нас всякое</h2>
+    <a class="btn" href="https://t.me/vsyakoebykodimalvexex">Подписаться</a>
+  </div>
+  <footer><span>ВСЯКОЕ by KODI MALVEXEX</span><a href="https://t.me/vsyakoebykodimalvexex">t.me/vsyakoebykodimalvexex</a></footer>
+</div></section>
+
+<script>
+{
+/* ====== ЭТО МОЖНО МЕНЯТЬ ======
+   Первое число: номер поста в Telegram (последние цифры в ссылке на пост).
+   Картинка поста лежит в папке img под тем же номером. */
+const SUBS = 13, SUBS_DATE = '3 декабря';
+const DUBS = [
+  [61, 'Волк с Уолл-стрит', '30 ноября', '5:57', 1.4],
+  [57, 'Бойцовский клуб', '29 ноября', '2:32'],
+  [37, 'Бесславные ублюдки', '27 ноября', '1:37', 1.12],
+  [31, 'Бруно', '26 ноября', '1:47', 1.2],
+  [25, 'Остров сокровищ', '22 ноября', '1:29', 1.36],
+  [12, 'Диктатор', '21 ноября', '2:11', 1.4]
+];
+const TRACKS = [
+  [87, 'Случайно наступил на шприц', 'Наша версия трека VILLIAN, 1:36'],
+  [82, 'Утекай', '2 декабря, 0:39'],
+  [70, 'ОМП', 'MALVEXEX, 0:57'],
+  [69, 'РАСПЯТЬ 2', 'MALVEXEX, полная версия, 1:59'],
+  [67, 'Международная', 'KODI, 1:39'],
+  [62, 'Претендент на убийство', '30 ноября, 1:59'],
+  [48, 'Секретная демка с клипом', 'На свой страх и риск, 4:11'],
+  [42, 'Мама на неба', 'MALVEXEX, 0:47'],
+  [38, 'mimimamamu', 'Старый проект, который всё-таки доделали'],
+  [28, 'DELETE ME', 'KODI и MALVEXEX, 1:32'],
+  [24, 'Ты чё обиделась', 'KODI и MALVEXEX, 1:30'],
+  [13, '8 миля', 'Вторая версия, 1:55']
+];
+const MEMES = [
+  [85, 'АКС ЧЕРЕЗ ПРИТЫКУ', '2 декабря', '0:23'],
+  [41, 'ПРЕСТУПЛЕНИЕ И НАКАЗАНИЕ', '28 ноября', '0:17'],
+  [33, 'М.Джексон эдишн', '26 ноября', '0:04'],
+  [16, 'Типичная ситуация в аэропорту', '21 ноября', '0:06']
+];
+/* ====== ДАЛЬШЕ КОД САЙТА ====== */
+
+const $ = id => document.getElementById(id);
+const url = n => 'https://t.me/vsyakoebykodimalvexex/' + n;
+const bar = (h, c = '') => `<i class="${c}" style="--h:${h.toFixed(1)}"></i>`;
+const rnd = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+const clip = ([n, t, d, len, z]) => `<li><a href="${url(n)}"><div class="shot"${z ? ` style="--z:${z}"` : ''}><img src="img/${n}.jpg" alt="" loading="lazy"><span>${len}</span></div><b>${t}</b><small>${d}</small></a></li>`;
+$('dubs-list').innerHTML = DUBS.map(clip).join('');
+$('memes-list').innerHTML = MEMES.map(clip).join('');
+
+$('tracks-list').innerHTML = TRACKS.map(([n, t, d]) => {
+  const r = rnd(n * 977);
+  const bars = Array.from({length: 48}, (_, i) => bar(18 + 82 * Math.sin(Math.PI * (i + 1) / 49) ** .6 * (.3 + .7 * r()))).join('');
+  return `<a href="${url(n)}"><span><b>${t}</b><small>${d}</small></span><span class="mini" aria-hidden="true">${bars}</span><em>Слушать</em></a>`;
+}).join('');
+
+const g = rnd(4242);
+$('goal-bars').innerHTML = Array.from({length: 100}, (_, i) => bar(30 + 70 * Math.sin(Math.PI * (i + 1) / 101) * (.45 + .55 * g()), i < SUBS ? 'got' : '')).join('');
+$('goal-now').textContent = `Сейчас: ${SUBS} (на ${SUBS_DATE})`;
+
+/* волна: высоты полосок сняты с аватарки */
+const H = [26,34,52,58,80,84,80,110,98,112,92,90,98,104,66,62,56,44,26];
+const wave = $('wave');
+wave.innerHTML = H.map(h => bar(h / 112 * 92)).join('');
+const bars = [...wave.children];
+bars.forEach((b, i) => b.style.setProperty('--i', i));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SCALE = [0, 3, 5, 7, 10];
+const note = i => 196 * 2 ** ((SCALE[i % 5] + 12 * Math.floor(i / 5)) / 12);
+
+let ac, out, noise;
+function audio() {
+  if (!ac) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    const comp = ac.createDynamicsCompressor();
+    out = ac.createGain();
+    out.gain.value = .5;
+    out.connect(comp).connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate * .1, ac.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  if (ac.state === 'suspended') ac.resume();
+  return true;
+}
+function tone(type, f, t, len, vol, f2) {
+  const o = ac.createOscillator(), a = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(f, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + len * .6);
+  a.gain.setValueAtTime(.0001, t);
+  a.gain.exponentialRampToValueAtTime(vol, t + .008);
+  a.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(a).connect(out);
+  o.start(t);
+  o.stop(t + len + .02);
+}
+function hiss(t, len, vol, freq) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), a = ac.createGain();
+  s.buffer = noise;
+  f.type = 'highpass';
+  f.frequency.value = freq;
+  a.gain.setValueAtTime(vol, t);
+  a.gain.exponentialRampToValueAtTime(.0001, t + len);
+  s.connect(f).connect(a).connect(out);
+  s.start(t);
+  s.stop(t + len);
+}
+function kick(i, power = 1) {
+  bars.forEach((b, j) => {
+    const p = power * Math.max(0, 1 - Math.abs(i - j) / 4);
+    if (p && !calm) b.style.setProperty('--s', (1 - .5 * p).toFixed(2));
+  });
+  bars[i].classList.add('on');
+  setTimeout(() => {
+    bars[i].classList.remove('on');
+    bars.forEach(b => b.style.removeProperty('--s'));
+  }, 110);
+}
+
+/* игра по волне мышкой или пальцем */
+let last = -1;
+function hit(e) {
+  const r = wave.getBoundingClientRect();
+  const i = Math.max(0, Math.min(H.length - 1, Math.floor((e.clientX - r.left) / r.width * H.length)));
+  if (i === last) return;
+  last = i;
+  if (audio()) tone('triangle', note(i), ac.currentTime + .01, .5, .5);
+  kick(i);
+}
+wave.addEventListener('pointerdown', e => { last = -1; hit(e); });
+wave.addEventListener('pointermove', e => { if (e.buttons) hit(e); });
+
+/* дорожки: 16 шагов по кругу */
+const on = {beat: false, bass: false, tune: false};
+const BASS = [0,,,0,,,3,,5,,,5,,3,,,];
+const TUNE = [5,,7,,8,,7,5,,10,,8,,7,,3];
+const STEP = 60 / 104 / 4;
+let timer = 0, step = 0, next = 0;
+function tick() {
+  while (next < ac.currentTime + .12) {
+    const s = step % 16, t = next, wait = Math.max(0, (t - ac.currentTime) * 1000);
+    if (on.beat) {
+      if (s === 0 || s === 6 || s === 10) tone('sine', 150, t, .3, .95, 42);
+      if (s === 4 || s === 12) hiss(t, .1, .5, 1500);
+      if (s % 2 === 0) hiss(t, .04, .16, 7000);
+      if (s % 4 === 0) setTimeout(kick, wait, 9, .8);
+    }
+    if (on.bass && BASS[s] !== undefined) {
+      tone('sawtooth', 49 * 2 ** (BASS[s] / 12), t, .26, .32);
+      tone('sine', 98 * 2 ** (BASS[s] / 12), t, .26, .4);
+      setTimeout(kick, wait, 2 + BASS[s], .5);
+    }
+    if (on.tune && TUNE[s] !== undefined) {
+      tone('square', note(TUNE[s]), t, .2, .11);
+      setTimeout(kick, wait, TUNE[s] + 5, .6);
+    }
+    next += STEP;
+    step++;
+  }
+}
+function stop() {
+  clearInterval(timer);
+  timer = 0;
+}
+const pads = [...document.querySelectorAll('.pads button')];
+pads.forEach(p => p.addEventListener('click', () => {
+  if (!audio()) return;
+  const k = p.dataset.k;
+  on[k] = !on[k];
+  p.setAttribute('aria-pressed', on[k]);
+  if (!Object.values(on).some(Boolean)) stop();
+  else if (!timer) {
+    step = 0;
+    next = ac.currentTime + .05;
+    timer = setInterval(tick, 25);
+  }
+}));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  stop();
+  pads.forEach(p => { on[p.dataset.k] = false; p.setAttribute('aria-pressed', false); });
+});
+}
+</script>
+</body>
+</html>
