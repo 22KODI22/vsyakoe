@@ -205,7 +205,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;ma
 /* ====== ЭТО МОЖНО МЕНЯТЬ ======
    Первое число: номер поста в Telegram (последние цифры в ссылке на пост).
    Картинка поста лежит в папке img под тем же номером. */
-const SUBS = 13, SUBS_DATE = '3 декабря';
+/* Число подписчиков обновляется само из subs.json, это запасное значение. */
+const SUBS = 13, SUBS_DATE = '2026-12-03';
 const DUBS = [
   [61, 'Волк с Уолл-стрит', '30 ноября', '5:57', 1.4],
   [57, 'Бойцовский клуб', '29 ноября', '2:32'],
@@ -252,8 +253,17 @@ $('tracks-list').innerHTML = TRACKS.map(([n, t, d]) => {
 }).join('');
 
 const g = rnd(4242);
-$('goal-bars').innerHTML = Array.from({length: 100}, (_, i) => bar(30 + 70 * Math.sin(Math.PI * (i + 1) / 101) * (.45 + .55 * g()), i < SUBS ? 'got' : '')).join('');
-$('goal-now').textContent = `Сейчас: ${SUBS} (на ${SUBS_DATE})`;
+$('goal-bars').innerHTML = Array.from({length: 100}, (_, i) => bar(30 + 70 * Math.sin(Math.PI * (i + 1) / 101) * (.45 + .55 * g()))).join('');
+const showSubs = (count, date) => {
+  [...$('goal-bars').children].forEach((b, i) => b.classList.toggle('got', i < count));
+  const day = new Date(date + 'T12:00').toLocaleDateString('ru', {day: 'numeric', month: 'long'});
+  $('goal-now').textContent = `Сейчас: ${count} (на ${day})`;
+};
+showSubs(SUBS, SUBS_DATE);
+fetch('subs.json', {cache: 'no-cache'})
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { if (Number.isInteger(d.count) && /^\d{4}-\d\d-\d\d$/.test(d.date)) showSubs(d.count, d.date); })
+  .catch(() => {});
 
 /* волна: высоты полосок сняты с аватарки */
 const H = [26,34,52,58,80,84,80,110,98,112,92,90,98,104,66,62,56,44,26];
